@@ -1,0 +1,70 @@
+### Teste 1: CPF válido sem formatação
+POST http://localhost:7071/api/fnvalidacpf
+Content-Type: application/json
+
+{
+  "cpf": "12345678909"
+}
+
+### Teste 2: CPF válido com formatação
+POST http://localhost:7071/api/fnvalidacpf
+Content-Type: application/json
+
+{
+  "cpf": "123.456.789-09"
+}
+
+### Teste 3: CPF inválido - todos os dígitos iguais
+POST http://localhost:7071/api/fnvalidacpf
+Content-Type: application/json
+
+{
+  "cpf": "00000000000"
+}
+
+### Teste 4: CPF inválido - todos os dígitos iguais (com formatação)
+POST http://localhost:7071/api/fnvalidacpf
+Content-Type: application/json
+
+{
+  "cpf": "111.111.111-11"
+}
+
+### Teste 5: CPF inválido - dígito verificador errado
+POST http://localhost:7071/api/fnvalidacpf
+Content-Type: application/json
+
+{
+  "cpf": "12345678900"
+}
+
+### Teste 6: CPF inválido - menos de 11 dígitos
+POST http://localhost:7071/api/fnvalidacpf
+Content-Type: application/json
+
+{
+  "cpf": "123456789"
+}
+
+### Teste 7: CPF válido real
+POST http://localhost:7071/api/fnvalidacpf
+Content-Type: application/json
+
+{
+  "cpf": "52998224725"
+}
+
+### Teste 8: CPF sem dados
+POST http://localhost:7071/api/fnvalidacpf
+Content-Type: application/json
+
+{
+}
+
+### Teste 9: CPF vazio
+POST http://localhost:7071/api/fnvalidacpf
+Content-Type: application/json
+
+{
+  "cpf": ""
+}
